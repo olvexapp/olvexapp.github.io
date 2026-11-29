@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gizlilik ve Güvenlik · ØLVEX</title>
+<meta name="description" content="ØLVEX gizlilik ve güvenlik bilgilendirmesi: mesajların ne kadar güvende, hangi veriler işleniyor, kimlerle paylaşılıyor ve ne kadar saklanıyor.">
+<link rel="canonical" href="https://olvexapp.github.io/gizlilik.html">
+<meta name="theme-color" content="#0b1120">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #070b14; --panel: #0f172a; --line: rgba(148,197,255,.14); --text: #e6edf7; --dim: #9fb0c8; --acc: #34d399; --acc2: #22d3ee; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: radial-gradient(1200px 600px at 20% -10%, rgba(52,211,153,.14), transparent 60%), radial-gradient(900px 500px at 100% 0%, rgba(34,211,238,.1), transparent 60%), var(--bg); color: var(--text); font: 16px/1.65 Nunito, system-ui, sans-serif; }
+a { color: var(--acc2); }
+.wrap { width: min(860px, 100% - 32px); margin: 0 auto; }
+nav { position: sticky; top: 0; z-index: 5; background: rgba(7,11,20,.8); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; align-items: center; gap: 12px; height: 62px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 900; letter-spacing: 3px; }
+.brand img { width: 30px; height: 30px; border-radius: 9px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 18px; border-radius: 12px; font-weight: 800; text-decoration: none; color: #06221a; background: linear-gradient(90deg, var(--acc), var(--acc2)); white-space: nowrap; }
+.btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+header.hero { padding: 54px 0 18px; }
+.tag { color: var(--acc); font-weight: 900; letter-spacing: 3px; font-size: 13px; text-transform: uppercase; }
+h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.15; margin: 8px 0 10px; }
+.lead { color: var(--dim); font-size: 17px; margin: 0; }
+h2 { font-size: 21px; margin: 36px 0 12px; }
+.item { display: flex; gap: 14px; padding: 16px 18px; margin: 10px 0; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); }
+.item .ic { font-size: 26px; line-height: 1.2; flex: none; }
+.item b { display: block; font-size: 16.5px; }
+.item p { margin: 4px 0 0; color: var(--dim); }
+.item.warn { border-color: rgba(250,204,21,.35); background: linear-gradient(0deg, rgba(250,204,21,.06), rgba(250,204,21,.06)), var(--panel); }
+ul { padding-left: 22px; margin: 0; }
+li { margin: 6px 0; color: #cfdaea; }
+.box { padding: 16px 20px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); }
+.note { color: var(--dim); font-size: 14px; }
+.cta { margin: 40px 0 10px; padding: 22px; border-radius: 18px; text-align: center; background: linear-gradient(135deg, rgba(52,211,153,.14), rgba(34,211,238,.1)); border: 1px solid rgba(52,211,153,.3); }
+.cta p { margin: 0 0 14px; }
+footer { padding: 30px 0 40px; color: var(--dim); font-size: 14px; text-align: center; }
+@media (max-width: 560px) { nav .btn.ghost { display: none; } nav .btn.app-link { margin-left: auto; } .item { padding: 14px; } }
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="./"><img src="icon-192.png" alt="ØLVEX simgesi">ØLVEX</a>
+  <a class="btn ghost" href="./" style="margin-left:auto">← Ana sayfa</a>
+  <a class="btn app-link" href="https://desktop-7p8ekus.tail31d7ea.ts.net">Uygulamayı aç</a>
+</div></nav>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="tag">Gizlilik ve güvenlik</div>
+    <h1>Mesajların ne kadar güvende?</h1>
+    <p class="lead">ØLVEX'i kullanmadan önce verilerinin nasıl işlendiğini bilmeni istiyoruz. Bu metin, uygulamada hesap açarken "Okudum, anladım" diyerek onayladığın bilgilendirmenin aynısıdır.</p>
+  </header>
+
+  <h2>🔒 Ne kadar güvende?</h2>
+  <div class="item"><span class="ic">🎧</span><div><b>Sesli sohbet, kamera ve ekran paylaşımı</b><p>Uçtan uca şifrelidir. Görüntü ve ses kişiler arasında doğrudan akar, sunucuya uğramaz ve hiçbir zaman kaydedilmez.</p></div></div>
+  <div class="item warn"><span class="ic">💬</span><div><b>Yazılı mesajlar ve dosyalar</b><p>Senin cihazınla sunucu arasında şifreli (HTTPS) taşınır. Ancak <b style="display:inline">uçtan uca şifreli değildir</b>: sunucuda, ØLVEX'in çalıştığı bilgisayarda saklanır ve sunucu yöneticisi teknik olarak erişebilir.</p><p>Bu yüzden kart, kimlik numarası, şifre gibi hassas bilgileri mesajla paylaşma.</p></div></div>
+  <div class="item"><span class="ic">🔑</span><div><b>Şifren</b><p>Düz yazı olarak saklanmaz; geri çevrilemeyen bir yöntemle (scrypt) tutulur. Kimse, yönetici de dahil, şifreni göremez.</p></div></div>
+  <div class="item"><span class="ic">🌐</span><div><b>IP adresin</b><p>Sesli konuştuğun ya da yayın izlediğin kişiler bağlantının doğası gereği IP adresini görebilir. Sunucu IP adresini kalıcı olarak kaydetmez.</p></div></div>
+
+  <h2>📋 Hangi bilgilerin işleniyor?</h2>
+  <div class="box"><ul>
+    <li><b>Hesap:</b> kullanıcı adı, e-posta adresi, şifre özeti, arkadaş kodu, kayıt tarihi.</li>
+    <li><b>Profil:</b> resim, kapak, hakkında yazısı, durum (eklersen).</li>
+    <li><b>İçerik:</b> mesajlar, gönderdiğin dosyalar, sesli mesajlar, gruplar ve arkadaş listesi.</li>
+    <li><b>Kullanım:</b> hangi günlerde giriş yaptığın ve sesli sohbette harcanan toplam veri miktarı (içerik değil, yalnızca sayı). Bunlar istatistik ve hizmetin iyileştirilmesi için kullanılır.</li>
+    <li><b>Premium alırsan:</b> ad soyad, telefon ve sipariş bilgisi. Kart bilgisi ØLVEX'e hiç gelmez; PayTR'nin güvenli ödeme sayfasında girilir.</li>
+  </ul></div>
+
+  <h2>🤝 Kimlerle paylaşılır?</h2>
+  <div class="box"><ul>
+    <li>Reklam yok, takip yok, verilerin satılmaz.</li>
+    <li><b>E-posta:</b> şifre sıfırlama ve ödeme belgesi e-postaları Brevo (Fransa/AB) üzerinden gönderilir; bunun için yalnızca e-posta adresin ve e-posta içeriği oraya iletilir.</li>
+    <li><b>GIF arama:</b> aradığın kelime GIPHY'ye (ABD) iletilir, GIF'ler GIPHY sunucularından yüklenir.</li>
+    <li><b>Ödeme:</b> Premium ödemeleri PayTR (Türkiye) güvenli ödeme sayfasında yapılır.</li>
+    <li><b>Şikâyetler:</b> bir mesajı ya da kişiyi şikâyet ettiğinde, şikâyetin ve şikâyet edilen mesaj inceleme için ØLVEX yöneticisine iletilir. Kimin şikâyet ettiği şikâyet edilen kişiye söylenmez. Çözülen şikâyetler 180 gün sonra silinir.</li>
+    <li>Yasal zorunluluk hâlinde, yetkili kamu kurumlarının talebi üzerine.</li>
+  </ul></div>
+
+  <h2>🗓️ Ne kadar saklanır?</h2>
+  <div class="box"><ul>
+    <li>Hesabın açık kaldığı sürece. Hesabını silersen bilgilerin hemen silinir.</li>
+    <li>Veriler her gün şifreli olarak yedeklenir; yedekler yurt dışına çıkmaz ve en fazla 30 gün tutulur. Silinen hesaplar en geç 30 gün içinde yedeklerden de kalkar.</li>
+  </ul></div>
+
+  <h2>⚖️ Hakların (KVKK md. 11)</h2>
+  <div class="box"><p style="margin:0">Verilerinin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltilmesini ya da silinmesini isteme ve itiraz etme hakkın var. Bilgilerini uygulamada <b>Ayarlar → Gizlilik → "Hesap bilgilerimi indir"</b> ile alabilir, <b>"Hesabımı sil"</b> ile tamamen silebilirsin.</p></div>
+  <p class="note">Veri sorumlusu: ØLVEX uygulama sahibi. 18 yaşından küçüksen bu metni ailenle birlikte oku. Son güncelleme: 29 Kasım 2026.</p>
+
+  <div class="cta">
+    <p>Uygulamada hesap açarken bu bilgilendirmeyi okuyup <b>"Okudum, anladım"</b> demen gerekir.</p>
+    <a class="btn app-link" href="https://desktop-7p8ekus.tail31d7ea.ts.net">ØLVEX'i aç</a>
+  </div>
+</main>
+
+<footer>ØLVEX (OLVEX) · Sesli sohbet, ekran paylaşımı ve gruplar · <a href="./">Ana sayfa</a></footer>
+</body>
+</html>
