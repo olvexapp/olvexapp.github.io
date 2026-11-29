@@ -264,7 +264,7 @@ footer .brand { justify-content: center; margin-bottom: 10px; color: var(--text)
   <p class="sub">Discord benzeri ama sade: odaya gir, konuş, paylaş. Hepsi tek pencerede.</p>
   <div class="grid">
     <div class="card reveal"><div class="ic">🎧</div><h3>Kristal net ses</h3><p>Gürültü ve yankı engelleme, kayıp paket telafisi ve ayarlanabilir tamponla kesilmeyen, cızırtısız ses.</p></div>
-    <div class="card reveal"><div class="ic">🖥️</div><h3>4K 60 fps yayın</h3><p>Sesi kesmeden ekranını paylaş. Oyun modu ekran kartını kullanır; oyunun FPS'ine ve pingine neredeyse dokunmaz. Ücretsiz 1080p 30 fps, Premium ile 4K 60 fps.</p></div>
+    <div class="card reveal"><div class="ic">🖥️</div><h3>4K 60 fps yayın</h3><p>Sesi kesmeden ekranını paylaş. Oyun modu ekran kartını kullanır; oyunun FPS'ine ve pingine neredeyse dokunmaz. Ücretsiz 1080p 30 fps, Premium ile 4K 60 fps. Kaliteyi yayını durdurmadan değiştir; internetin ya da bilgisayarın yetmezse ØLVEX seni uyarır.</p></div>
     <div class="card reveal"><div class="ic">🎚️</div><h3>İzleyen seçer</h3><p>İzleyenler kaliteyi kendi bilgisayarına göre (4K, 2K, 1080p, 720p, 480p · 60 ya da 30 fps) düşürebilir. Yayının üstündeki seçenekler pasif görünür; yayıncıyı yormaz.</p></div>
     <div class="card reveal"><div class="ic">💬</div><h3>Sohbet odaları</h3><p>Her odada hem yazı hem ses. Odanın adına tıkla, içeri gir. İstersen odaya şifre koy.</p></div>
     <div class="card reveal"><div class="ic">👑</div><h3>Gruplar ve roller</h3><p>Kurucu, yönetici, moderatör ve tek tek yetkiler. Davet bağlantısıyla arkadaşlarını tek tıkla çağır.</p></div>
@@ -349,17 +349,22 @@ footer .brand { justify-content: center; margin-bottom: 10px; color: var(--text)
 // Uygulama adresi: tum "Uygulamayi ac" dugmeleri buraya gider
 const APP = 'https://desktop-7p8ekus.tail31d7ea.ts.net';
 document.querySelectorAll('.app-link').forEach((a) => { a.href = APP; a.rel = 'noopener'; });
-// Sunucu durumu: uygulama acik mi?
-(async () => {
+// Sunucu durumu: uygulama acik mi? (yavas yanit ya da anlik kopmada hemen "kapali" demez; birkac kez dener, 30 sn'de bir yeniler)
+(() => {
   const st = document.getElementById('status'), t = st.querySelector('span');
-  try {
-    const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 6000);
-    await fetch(APP + '/healthz', { mode: 'no-cors', cache: 'no-store', signal: ctl.signal });
-    clearTimeout(timer);
-    st.classList.add('on'); t.textContent = 'Sunucu çevrimiçi · hemen katılabilirsin';
-  } catch {
-    st.classList.add('off'); t.textContent = 'Sunucu şu an kapalı · biraz sonra tekrar dene';
-  }
+  const set = (on) => { st.classList.toggle('on', on); st.classList.toggle('off', !on); t.textContent = on ? 'Sunucu çevrimiçi · hemen katılabilirsin' : 'Sunucu şu an kapalı · biraz sonra tekrar dene'; };
+  const viaFetch = async () => { const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 10000); try { await fetch(APP + '/healthz?t=' + Date.now(), { mode: 'no-cors', cache: 'no-store', signal: ctl.signal }); return true; } catch { return false; } finally { clearTimeout(tm); } };
+  let known = null;
+  const check = async () => {
+    for (let k = 0; k < 3; k++) {
+      if (await viaFetch()) { known = true; return set(true); }
+      await new Promise((r) => setTimeout(r, 2000));
+    }
+    known = false; set(false);
+  };
+  t.textContent = 'Sunucu durumu kontrol ediliyor…';
+  check();
+  setInterval(() => { if (!document.hidden) check(); }, 30000);
 })();
 // ---- Canli sahne: sohbet akisi, konusanlar, tepkiler, egim ----
 (() => {
